@@ -19,3 +19,13 @@ azapix::azapix(int argc, char **argv)
      Config = std::make_unique<ServerConfig>(argc, argv);
 }
 
+azapix::~azapix()
+{
+     SocketEngine::Deinit();
+
+     if (Instance == this)
+     {
+          Instance = nullptr;
+     }
+}
+
