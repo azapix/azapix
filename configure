@@ -1,4 +1,13 @@
 #!/usr/bin/env perl
+#
+# Azapix - Intelligence without boundaries.
+# https://www.azapix.com
+#
+# Copyright (c) 2026 Carlos F. Ferry <carlos.ferry@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+# See the LICENSE file for full license terms.
+
 use strict;
 use warnings;
 use utf8;
@@ -14,3 +23,19 @@ use Getopt::Long qw(GetOptions);
 use POSIX qw(uname);
 use lib "$RealBin/make/configure";
 use Azapix::Configure::Template qw(RenderTemplate);
+
+my $revision = 'external';
+my $build = $ENV{AZAPIX_BUILD_DIR} || 'build';
+my ($source, $ggml, $rocksdb, $fmt, $skip_tests, $help);
+GetOptions('llama-dir=s' => \$source, 'ggml-dir=s' => \$ggml,
+           'rocksdb-dir=s' => \$rocksdb, 'fmt-dir=s' => \$fmt,
+           'skip-tests' => \$skip_tests, 'help' => \$help)
+    && !@ARGV or die "See ./configure --help\n";
+if ($help) {
+    print "Usage: ./configure [--llama-dir PATH] [--ggml-dir PATH]\n",
+          "                  [--rocksdb-dir PATH] [--fmt-dir PATH] [--skip-tests]\n",
+          "Set AZAPIX_BUILD_DIR to build outside ./build. Use the same setting for make.\n",
+          "An external runtime source is required with --llama-dir PATH.\n";
+    exit 0;
+}
+
