@@ -21,7 +21,12 @@ azapix::azapix(int argc, char **argv)
 
 azapix::~azapix()
 {
+     Modules->Stop();
+     Modules->UnloadAll();
      SocketEngine::Deinit();
+     Cache.reset();
+     Scheduler.reset();
+     Models.reset();
 
      if (Instance == this)
      {
